@@ -29,6 +29,14 @@ extern "C" {
   #include "CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
 #elif defined(STM32H7RS)
   #include "CMSIS/Device/ST/STM32H7RS/Include/stm32h7rsxx.h"
+#elif defined(STM32H5)
+#if defined(__has_include)
+#if __has_include("CMSIS/Device/ST/STM32H5xx/Include/stm32h5xx.h")
+  #include "CMSIS/Device/ST/STM32H5xx/Include/stm32h5xx.h"
+#elif __has_include("stm32h5xx.h")
+  #include "stm32h5xx.h"
+#endif
+#endif
 #elif defined(STM32F4)
   #include "CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h"
 #elif defined(STM32F2)

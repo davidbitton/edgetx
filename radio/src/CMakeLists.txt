@@ -1,7 +1,7 @@
 include(CMakeForceCompiler)
 include(Bitmaps)
 
-set(PCB_TYPES X9LITE X9LITES X7 XLITE XLITES X9D X9D+ X9E X10 X12S PL18 T15PRO ST16 PA01 TX15 GX15 TX16SMK3 T22 V12)
+set(PCB_TYPES X9LITE X9LITES X7 XLITE XLITES X9D X9D+ X9E X10 X12S PL18 T15PRO ST16 PA01 TX15 GX15 TX16SMK3 T22 V12 VENTUNO_Q)
 set(RADIO_LANGUAGES CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TW UA)
 set(TTS_LANGUAGES CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TW UA)
 
@@ -111,6 +111,8 @@ elseif(PCB STREQUAL T22)
   include(targets/t22/CMakeLists.txt)
 elseif(PCB STREQUAL STM32H7S78_DK)
   include(targets/stm32h7s78-dk/CMakeLists.txt)
+elseif(PCB STREQUAL VENTUNO_Q)
+  include(targets/ventuno-q/CMakeLists.txt)
 elseif(PCB STREQUAL X9E OR PCB STREQUAL X9D+ OR PCB STREQUAL X9D OR PCB STREQUAL X7 OR PCB STREQUAL X9LITE OR PCB STREQUAL X9LITES OR PCB STREQUAL XLITE OR PCB STREQUAL XLITES)
   include(targets/taranis/CMakeLists.txt)
 else()
@@ -128,7 +130,9 @@ add_definitions(
   -DCPU_TYPE=${CPU_TYPE} -DCPU_TYPE_FULL=${CPU_TYPE_FULL}
 )
 
-set(HW_DESC_JSON ${FLAVOUR}.json)
+if(NOT HW_DESC_JSON)
+  set(HW_DESC_JSON ${FLAVOUR}.json)
+endif()
 
 # Generate files from radio JSON
 AddHWGenTarget(${HW_DESC_JSON} hal_settings hal_settings.h)
@@ -163,6 +167,10 @@ add_subdirectory(fonts)
 
 if(CPU_TYPE STREQUAL STM32H7 OR CPU_TYPE STREQUAL STM32H7RS)
   include(targets/common/arm/stm32/h7/CMakeLists.txt)
+endif()
+
+if(CPU_TYPE STREQUAL STM32H5)
+  include(targets/common/arm/stm32/h5/CMakeLists.txt)
 endif()
 
 if(CPU_TYPE STREQUAL STM32F4)

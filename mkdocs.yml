@@ -80,6 +80,7 @@ nav:
       - FlySky NV14: hardware/dma-mapping-nv14.md
     - IRQ Usage:
       - RadioMaster TX16S: hardware/irq-usage-tx16s.md
+    - Ventuno Q Split-Brain (experimental): hardware/ventuno-q.md
   - Hardware Mods:
     - Flysky Hall Sticks: mods/flysky-hall-sticks.md
     - Flysky FRM303 Mod for TX16S: mods/flysky-frm303-tx16s.md

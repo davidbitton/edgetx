@@ -63,3 +63,15 @@ else()
 endif()
 
 set(IGNORE "${ARM_TOOLCHAIN_DIR}")
+
+add_subdirectory(${RADIO_SRC_DIR}/ipc)
+add_dependencies(tests tests-ventuno-ipc)
+add_dependencies(gtests ventuno-ipc-tests)
+if(UNIX)
+  add_subdirectory(${PROJECT_SOURCE_DIR}/tools/ventuno-host)
+  add_custom_target(tests-ventuno-host
+    COMMAND $<TARGET_FILE:ventuno-host> --self-test
+    DEPENDS ventuno-host
+  )
+  add_dependencies(tests tests-ventuno-host)
+endif()

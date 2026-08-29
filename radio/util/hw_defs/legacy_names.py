@@ -1179,6 +1179,22 @@ LEGACY_NAMES = [
         },
     },
     {
+        "targets": {"ventuno-q", "ventuno_q"},
+        "inputs": {
+            "LH": {"yaml": "Rud", "lua": "rud", "description": "Rudder"},
+            "LV": {"yaml": "Ele", "lua": "ele", "description": "Elevator"},
+            "RV": {"yaml": "Thr", "lua": "thr", "description": "Throttle"},
+            "RH": {"yaml": "Ail", "lua": "ail", "description": "Aileron"},
+            "P1": {
+                "yaml": "S1",
+                "lua": "s1",
+                "label": "S1",
+                "short_label": "1",
+                "description": "Potentiometer S1",
+            },
+        },
+    },
+    {
         "targets": {"h747", "h7rs"},
         "inputs": {
             "LH": {"yaml": "Rud", "lua": "rud", "description": "Rudder"},

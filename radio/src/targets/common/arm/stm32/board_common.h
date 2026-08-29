@@ -29,6 +29,12 @@
   #include "stm32h7xx.h"
 #elif defined(STM32H7RS)
   #include "stm32h7rsxx.h"
+#elif defined(STM32H5)
+#if defined(__has_include)
+#if __has_include("stm32h5xx.h")
+  #include "stm32h5xx.h"
+#endif
+#endif
 #elif defined(STM32F4)
   #include "stm32f4xx.h"
 #elif defined(STM32F2)
